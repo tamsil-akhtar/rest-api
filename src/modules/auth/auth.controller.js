@@ -42,17 +42,4 @@ const verifyEmail = async (req, res) => {
         user
     );
 };
-const uploadAvatar=async (req,res)=>{
-    try {
-        const file=req.file;
-        if(!file)
-            return ApiError.badRequest(res,"No file uploaded please send file with field name avatar")
-        const result=await Register.handleUpload(req.user.id,file);
-
-        return ApiResponse.ok(res,"Avatar uploaded successfully",{avatarUrl:result.url})
-    } catch (error) {
-        console.error("Upload error:",error)
-        return ApiError.badRequest(res,error.message||"Failed to upload avatar")
-    }
-}
-export {register,login,logout,getMe,verifyEmail,uploadAvatar} 
+export {register,login,logout,getMe,verifyEmail} 
