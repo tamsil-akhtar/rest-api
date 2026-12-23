@@ -4,6 +4,7 @@ node_modules/
 .DS_Store# Logs
 logs
 *.log
+public/uploads
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

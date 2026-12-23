@@ -1,3 +1,4 @@
+import ApiError from "../../common/utils/api.error.js"
 import ApiResponse from "../../common/utils/api.response.js"
 import * as Register from "./auth.service.js"
 
@@ -41,4 +42,17 @@ const verifyEmail = async (req, res) => {
         user
     );
 };
-export {register,login,logout,getMe,verifyEmail} 
+const uploadAvatar=async (req,res)=>{
+    try {
+        const file=req.file;
+        if(!file)
+            return ApiError.badRequest(res,"No file uploaded please send file with field name avatar")
+        const result=await Register.handleUpload(req.user.id,file);
+
+        return ApiResponse.ok(register,"Avatar uploaded successfully",{avatarUrl:result.url})
+    } catch (error) {
+        console.error("Upload error:",error)
+        return ApiError.badRequest(res,error.message||"Failed to upload avatar")
+    }
+}
+export {register,login,logout,getMe,verifyEmail,uploadAvatar} 
