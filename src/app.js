@@ -1,11 +1,14 @@
-import cookieParser from "cookie-parser"
-import express from "express"
-import router from "./modules/auth/auth.routes.js"
+import cookieParser from "cookie-parser";
+import express from "express";
 
-const app=express()
-app.use(express.json())
-app.use(express.urlencoded({extended:true}))
-app.use(cookieParser())
+const app = express();
 
-app.use("/api/auth",router)
-export default app
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use((err, _req, res, _next) => {
+  console.error(err.stack);
+  res.status(500).json({ message: "Internal Server Error" });
+});
+
+export default app;
