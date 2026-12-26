@@ -2,6 +2,9 @@ import  "dotenv/config"
 import app from "./src/app.js";
 import connectDb from "./src/common/config/db.js";
 const PORT=process.env.PORT||5500
+import dns from "dns";
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const server=async () => {
     //Database connection
     await connectDb()

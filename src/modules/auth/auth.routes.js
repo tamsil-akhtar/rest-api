@@ -5,13 +5,14 @@ import RegisterDto from "./dto/regster.dto.js";
 import { authenticate } from "./auth.middleware.js";
 import loginDto from "./dto/login.dto.js";
 import { upload } from "../../common/middleware/multer.middleware.js";
-const router=Router()
+const authrouter=Router()
 
-router.post("/register",validate(RegisterDto),Controller.register)
+authrouter.post("/register",validate(RegisterDto),Controller.register)
 
-router.post("/login",validate(loginDto),Controller.login)
-router.post("/logout",authenticate,Controller.logout)
-router.get("/profile",authenticate,Controller.getMe)
-router.post("/avatar",authenticate,upload.single("avatar"),Controller.uploadAvatar)
-router.get("/verify-email/:token",Controller.verifyEmail)
-export default router
+authrouter.post("/login",validate(loginDto),Controller.login)
+authrouter.post("/logout",authenticate,Controller.logout)
+authrouter.get("/profile",authenticate,Controller.getMe)
+authrouter.post("/avatar",authenticate,upload.single("avatar"),Controller.uploadAvatar)
+authrouter.get("/verify-email/:token",Controller.verifyEmail)
+
+export default authrouter

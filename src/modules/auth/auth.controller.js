@@ -1,5 +1,6 @@
 import ApiError from "../../common/utils/api.error.js"
 import ApiResponse from "../../common/utils/api.response.js"
+import fs from "fs"
 import * as Register from "./auth.service.js"
 
 const register=async (req,res) => {
@@ -42,4 +43,36 @@ const verifyEmail = async (req, res) => {
         user
     );
 };
-export {register,login,logout,getMe,verifyEmail} 
+
+
+import { handleUpload } from "./auth.service.js";
+
+const uploadAvatar = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Please upload an avatar"
+            });
+        }
+
+        const result = await handleUpload(
+            req.user.id,
+            req.file
+        );
+
+        return res.status(200).json({
+            message: "Avatar uploaded successfully",
+            data: {
+                url: result.url,
+                fileId: result.fileId
+            }
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+export {register,login,logout,getMe,verifyEmail,uploadAvatar} 

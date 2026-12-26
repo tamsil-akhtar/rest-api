@@ -156,7 +156,7 @@ const handleUpload=async (userId,file)=>{
         const fileStream=fs.createReadStream(file.path)
         const uploadResponse=await imagekit.files.upload({
             file:fileStream,
-            fileName:file.fileName,
+            fileName:file.originalname,
             folder:"/user-avatars"
         })
         await User.findByIdAndUpdate(userId,{avatar:uploadResponse.url},{new:true})
