@@ -1,5 +1,5 @@
 import joi from "joi"
-import BaseDto from "../../../../common/dto/base.dto";
+import BaseDto from "../../../../common/dto/base.dto.js";
 
 class updateOwnerdto extends BaseDto{
     static schema=joi.object({

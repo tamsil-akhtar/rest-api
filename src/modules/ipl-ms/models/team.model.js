@@ -7,7 +7,7 @@ const teamSchema=new mongoose.Schema({
         minlength:3,
         maxlength:100
     },
-    owenerId:{
+    ownerId:{
         type:mongoose.Schema.Types.ObjectId,
         ref:'Owner',
         required:[true,'Owner is required']
